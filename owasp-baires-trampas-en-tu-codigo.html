@@ -460,6 +460,41 @@ body.overlay-on #overlay { display: block; }
 #index li.cur .i { color: var(--gold); }
 .keys { display: grid; grid-template-columns: repeat(2, max-content); gap: 9px 18px; font-family: var(--font-mono); font-size: 14px; color: var(--fg-dim); margin-top: 30px; }
 .keys kbd { border: 1px solid var(--line); padding: 2px 8px; color: var(--fg); }
+
+/* ── Impresión / PDF ──────────────────────────────────────── */
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { height: auto !important; overflow: visible !important; background: var(--bg) !important; }
+  .tripwire, #hud, .navbtn, #hint, #notesbar, #overlay, .chrome { display: none !important; }
+  #viewport { position: static !important; inset: auto !important; cursor: auto; }
+  #stage {
+    position: static !important; transform: none !important;
+    width: 1280px !important; height: auto !important;
+    box-shadow: none !important; overflow: visible !important;
+    counter-reset: sl;
+  }
+  .slide {
+    display: flex !important; position: relative !important;
+    width: 1280px; height: 720px;
+    animation: none !important;
+    break-after: page; page-break-after: always;
+    counter-increment: sl;
+  }
+  .slide.with-shot { display: grid !important; }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  /* Un solo pie, siempre sobre el fondo del slide: en los slides con
+     captura el borde derecho lo ocupa la foto. */
+  .slide::before {
+    content: "Trampas en tu código · OWASP Buenos Aires · " counter(sl);
+    position: absolute; left: 86px; bottom: 26px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--fg-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  .cover::before { content: none; }
+  pre, .table-wrap { overflow: visible !important; }
+}
 </style>
 
 <div class="tripwire"><div class="tripwire-fill" id="wire"></div></div>
